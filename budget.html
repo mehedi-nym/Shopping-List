@@ -1,49 +1,31 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Budget Calculator</title>
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f8f6">
+  <title>Budget Planner — Everyday Tools</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="portal.css">
+  <link rel="stylesheet" href="tool.css">
+  <link rel="stylesheet" href="budget.css">
 </head>
 <body>
-  
-  <div class="container">
-    <a href="index.html" style="
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 20px;
-  background-color: #007bff;
-  color: white;
-  text-decoration: none;
-  border-radius: 4px;
-  font-size: 12px;
-  font-family: sans-serif;
-">
-  <img src="asset/left-arrow.png" alt="left arrow" style="width: 16px; height: 16px;" />
-  Get Back to Shopping List
-</a>
-
-    <h1>Budget Calculator</h1>
-
-    <form id="budget-form">
-      <input type="number" id="total-budget" placeholder="Enter total budget" required />
-      <button type="submit">Set Budget</button>
-    </form>
-
-    <form id="expense-form" style="display: none;">
-      <input type="text" id="expense-name" placeholder="Item name" required />
-      <input type="number" id="expense-amount" placeholder="Amount" required />
-      <button type="submit">Add Expense</button>
-    </form>
-
-    <ul id="expense-list"></ul>
-
-    <h2>Total Expenses: ৳<span id="total-expenses">0</span></h2>
-    <h2>Remaining Budget: ৳<span id="remaining-budget">0</span></h2>
-  </div>
-
+  <main class="portal tool-page">
+    <header class="portal-header"><a class="wordmark" href="index.html"><span class="mark">e</span> everyday<span class="dot">.</span></a><a class="back-link" href="index.html">← <span>All tools</span></a></header>
+    <section class="tool-intro"><a class="back-mobile" href="index.html">← All tools</a><p class="kicker">MONEY &amp; PLANNING</p><h1>Budget <em>planner</em></h1><p class="intro-copy">Set a limit, track what you spend, and see what’s left.</p></section>
+    <section class="tool-surface budget-surface">
+      <div class="surface-top"><div><h2>Your budget</h2><p>Set your spending limit, then add expenses as you go.</p></div><span class="saved-label"><i></i> SAVED ON THIS DEVICE</span></div>
+      <form id="budget-form" class="budget-set-form"><label class="field"><span>TOTAL BUDGET (৳)</span><div class="money-field"><b>৳</b><input type="number" id="total-budget" placeholder="e.g. 5000" min="0.01" step="0.01" required></div></label><button class="add-button" type="submit">Set budget <span>→</span></button><button class="clear-button edit-budget" id="edit-budget" type="button" hidden>Edit budget</button></form>
+      <div id="budget-summary" class="budget-summary" hidden><div><span class="summary-label">TOTAL BUDGET</span><strong>৳<span id="budget-value">0</span></strong></div><div><span class="summary-label">TOTAL SPENT</span><strong>৳<span id="total-expenses">0</span></strong></div><div><span class="summary-label">REMAINING</span><strong class="remaining-value">৳<span id="remaining-budget">0</span></strong></div><div class="budget-progress"><span id="budget-progress"></span></div><p id="budget-status">You’re all set. Add your first expense.</p></div>
+      <form id="expense-form" class="tool-form expense-form" hidden><label class="field"><span>EXPENSE</span><input type="text" id="expense-name" placeholder="e.g. Weekly groceries" required></label><label class="field"><span>AMOUNT (৳)</span><div class="money-field"><b>৳</b><input type="number" id="expense-amount" placeholder="0" min="0.01" step="0.01" required></div></label><button class="add-button" type="submit"><span>＋</span> Add expense</button></form>
+      <div class="list-heading"><span>EXPENSES <b id="expense-count">0</b></span><span>AMOUNT</span></div>
+      <ul id="expense-list" aria-live="polite"></ul>
+      <div id="budget-empty" class="empty-state"><span class="empty-icon green">৳</span><strong>Your spending, made clearer</strong><p>Add expenses as they happen to keep your plan up to date.</p></div>
+    </section>
+    <footer class="portal-footer"><span>Need something else?</span><a href="shopping.html">Open the shopping list →</a></footer>
+  </main>
   <script src="budget.js"></script>
 </body>
 </html>
