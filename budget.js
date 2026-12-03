@@ -7,12 +7,19 @@ document.addEventListener("DOMContentLoaded", () => {
   const expenseList = document.getElementById("expense-list");
   const summary = document.getElementById("budget-summary");
   const emptyState = document.getElementById("budget-empty");
+  const printButton = document.getElementById("print-budget");
   const formatMoney = amount => Number(amount).toLocaleString("en-BD", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  const saved = JSON.parse(localStorage.getItem("budgetPlanner") || "null");
+  let saved = null;
+  try {
+    saved = JSON.parse(localStorage.getItem("budgetPlanner") || "null");
+  } catch {
+    localStorage.removeItem("budgetPlanner");
+  }
   let totalBudget = saved && Number.isFinite(Number(saved.totalBudget)) ? Number(saved.totalBudget) : 0;
   let expenses = saved && Array.isArray(saved.expenses) ? saved.expenses.filter(item => item && typeof item.name === "string" && Number.isFinite(Number(item.amount))) : [];
 
-  document.getElementById("today-date").textContent = new Intl.DateTimeFormat("en", { weekday: "short", month: "short", day: "numeric" }).format(new Date());
+  const todayLabel = document.getElementById("today-date");
+  if (todayLabel) todayLabel.textContent = new Intl.DateTimeFormat("en", { weekday: "short", month: "short", day: "numeric" }).format(new Date());
 
   function updateExpenseList() {
     expenseList.replaceChildren();
@@ -37,6 +44,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     const hasBudget = totalBudget > 0;
+    document.getElementById("budget-actions").hidden = !hasBudget;
     budgetForm.hidden = hasBudget;
     document.getElementById("edit-budget").hidden = !hasBudget;
     summary.hidden = !hasBudget;
@@ -44,6 +52,7 @@ document.addEventListener("DOMContentLoaded", () => {
     emptyState.hidden = expenses.length > 0;
     expenseList.hidden = expenses.length === 0;
     document.getElementById("expense-count").textContent = String(expenses.length);
+    document.getElementById("budget-print-count").textContent = `${expenses.length} ${expenses.length === 1 ? "expense" : "expenses"}`;
     document.getElementById("budget-value").textContent = formatMoney(totalBudget);
     document.getElementById("total-expenses").textContent = formatMoney(total);
     document.getElementById("remaining-budget").textContent = formatMoney(remaining);
@@ -87,6 +96,11 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!button) return;
     expenses.splice(Number(button.dataset.index), 1);
     updateExpenseList();
+  });
+
+  printButton.addEventListener("click", () => {
+    document.getElementById("budget-created-date").textContent = `Created ${new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(new Date())}`;
+    window.print();
   });
 
   updateExpenseList();
