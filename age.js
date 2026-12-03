@@ -53,14 +53,22 @@ document.addEventListener("DOMContentLoaded", () => {
     const titleButton = popover.querySelector("[data-toggle-calendar-jump]");
     const jumpPanel = popover.querySelector("[data-calendar-jump]");
     const monthSelect = popover.querySelector("[data-jump-month]");
-    const yearInput = popover.querySelector("[data-jump-year]");
+    const yearSelect = popover.querySelector("[data-jump-year]");
     const weekdays = popover.querySelector(".calendar-weekdays");
-    const state = { button, input, popover, title, titleButton, daysGrid, jumpPanel, monthSelect, yearInput, weekdays, view: parseDate(input.value) || today };
+    const firstYear = today.getFullYear() - 100;
+    const lastYear = today.getFullYear() + 50;
+    const state = { button, input, popover, title, titleButton, daysGrid, jumpPanel, monthSelect, yearSelect, weekdays, firstYear, lastYear, view: parseDate(input.value) || today };
     for (let month = 0; month < 12; month += 1) {
       const option = document.createElement("option");
       option.value = String(month);
       option.textContent = new Intl.DateTimeFormat(undefined, { month: "long" }).format(new Date(2026, month, 1));
       monthSelect.append(option);
+    }
+    for (let year = lastYear; year >= firstYear; year -= 1) {
+      const option = document.createElement("option");
+      option.value = String(year);
+      option.textContent = String(year);
+      yearSelect.append(option);
     }
 
     function render() {
@@ -68,7 +76,11 @@ document.addEventListener("DOMContentLoaded", () => {
       const month = state.view.getMonth();
       title.textContent = new Intl.DateTimeFormat(undefined, { month: "long", year: "numeric" }).format(state.view);
       monthSelect.value = String(month);
-      yearInput.value = String(year);
+      yearSelect.value = String(year);
+      popover.querySelectorAll("[data-month-step]").forEach(stepButton => {
+        const steppedYear = new Date(year, month + Number(stepButton.dataset.monthStep), 1).getFullYear();
+        stepButton.disabled = steppedYear < firstYear || steppedYear > lastYear;
+      });
       daysGrid.replaceChildren();
       const firstDay = new Date(year, month, 1);
       const gridStart = new Date(year, month, 1 - firstDay.getDay());
@@ -108,14 +120,14 @@ document.addEventListener("DOMContentLoaded", () => {
       weekdays.hidden = opening;
       daysGrid.hidden = opening;
       titleButton.setAttribute("aria-expanded", String(opening));
-      if (opening) yearInput.focus();
+      if (opening) yearSelect.focus();
     });
 
     popover.querySelector("[data-jump-go]").addEventListener("click", () => {
-      const year = Number(yearInput.value);
+      const year = Number(yearSelect.value);
       const month = Number(monthSelect.value);
-      if (!Number.isInteger(year) || year < 100 || year > 9999) {
-        yearInput.focus();
+      if (!Number.isInteger(year) || year < firstYear || year > lastYear) {
+        yearSelect.focus();
         return;
       }
       state.view = new Date(year, month, 1);
@@ -125,7 +137,7 @@ document.addEventListener("DOMContentLoaded", () => {
       titleButton.setAttribute("aria-expanded", "false");
       render();
     });
-    yearInput.addEventListener("keydown", event => {
+    yearSelect.addEventListener("keydown", event => {
       if (event.key === "Enter") {
         event.preventDefault();
         popover.querySelector("[data-jump-go]").click();
