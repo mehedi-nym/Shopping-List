@@ -45,22 +45,30 @@ document.addEventListener("DOMContentLoaded", () => {
     return Math.round((toUtc - fromUtc) / 86400000);
   }
 
-  function dateFromIso(iso) {
-    const [year, month, day] = iso.split("-").map(Number);
-    return new Date(year, month - 1, day);
-  }
-
   const calendars = [...document.querySelectorAll(".calendar-button")].map(button => {
     const input = document.getElementById(button.dataset.calendarTarget);
     const popover = document.getElementById(`${input.id}-calendar`);
     const title = popover.querySelector("[data-calendar-title]");
     const daysGrid = popover.querySelector("[data-calendar-days]");
-    const state = { button, input, popover, title, daysGrid, view: parseDate(input.value) || today };
+    const titleButton = popover.querySelector("[data-toggle-calendar-jump]");
+    const jumpPanel = popover.querySelector("[data-calendar-jump]");
+    const monthSelect = popover.querySelector("[data-jump-month]");
+    const yearInput = popover.querySelector("[data-jump-year]");
+    const weekdays = popover.querySelector(".calendar-weekdays");
+    const state = { button, input, popover, title, titleButton, daysGrid, jumpPanel, monthSelect, yearInput, weekdays, view: parseDate(input.value) || today };
+    for (let month = 0; month < 12; month += 1) {
+      const option = document.createElement("option");
+      option.value = String(month);
+      option.textContent = new Intl.DateTimeFormat(undefined, { month: "long" }).format(new Date(2026, month, 1));
+      monthSelect.append(option);
+    }
 
     function render() {
       const year = state.view.getFullYear();
       const month = state.view.getMonth();
       title.textContent = new Intl.DateTimeFormat(undefined, { month: "long", year: "numeric" }).format(state.view);
+      monthSelect.value = String(month);
+      yearInput.value = String(year);
       daysGrid.replaceChildren();
       const firstDay = new Date(year, month, 1);
       const gridStart = new Date(year, month, 1 - firstDay.getDay());
@@ -94,6 +102,36 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     });
 
+    titleButton.addEventListener("click", () => {
+      const opening = jumpPanel.hidden;
+      jumpPanel.hidden = !opening;
+      weekdays.hidden = opening;
+      daysGrid.hidden = opening;
+      titleButton.setAttribute("aria-expanded", String(opening));
+      if (opening) yearInput.focus();
+    });
+
+    popover.querySelector("[data-jump-go]").addEventListener("click", () => {
+      const year = Number(yearInput.value);
+      const month = Number(monthSelect.value);
+      if (!Number.isInteger(year) || year < 100 || year > 9999) {
+        yearInput.focus();
+        return;
+      }
+      state.view = new Date(year, month, 1);
+      jumpPanel.hidden = true;
+      weekdays.hidden = false;
+      daysGrid.hidden = false;
+      titleButton.setAttribute("aria-expanded", "false");
+      render();
+    });
+    yearInput.addEventListener("keydown", event => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        popover.querySelector("[data-jump-go]").click();
+      }
+    });
+
     button.addEventListener("click", () => {
       const currentlyOpen = !popover.hidden;
       calendars.forEach(closeCalendar);
@@ -113,6 +151,10 @@ document.addEventListener("DOMContentLoaded", () => {
   function closeCalendar(calendar) {
     calendar.popover.hidden = true;
     calendar.button.setAttribute("aria-expanded", "false");
+    calendar.jumpPanel.hidden = true;
+    calendar.weekdays.hidden = false;
+    calendar.daysGrid.hidden = false;
+    calendar.titleButton.setAttribute("aria-expanded", "false");
   }
 
   document.addEventListener("click", event => {
