@@ -47,6 +47,8 @@ document.addEventListener("DOMContentLoaded", () => {
     itemList.hidden = items.length === 0;
     listCount.textContent = String(items.length);
     totalPriceEl.textContent = formatMoney(total);
+    document.getElementById("print-count").textContent = `${items.length} ${items.length === 1 ? "item" : "items"}`;
+    document.getElementById("print-total").textContent = formatMoney(total);
     localStorage.setItem("shoppingList", JSON.stringify(items));
   }
 
@@ -76,7 +78,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   printBtn.addEventListener("click", () => {
-    document.getElementById("created-date").textContent = `Created on ${new Date().toLocaleString()}`;
+    document.getElementById("created-date").textContent = `Created ${new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(new Date())}`;
     window.print();
   });
 

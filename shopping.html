@@ -16,6 +16,7 @@
     <header class="portal-header"><a class="wordmark" href="index.html"><span class="mark">e</span> everyday<span class="dot">.</span></a><a class="back-link" href="index.html">← <span>All tools</span></a></header>
     <section class="tool-intro"><a class="back-mobile" href="index.html">← All tools</a><p class="kicker">PLAN &amp; PREPARE</p><h1>Shopping <em>list</em></h1><p class="intro-copy">Everything you need, all in one place.</p></section>
     <section class="tool-surface shopping-surface" id="shopping">
+      <div id="print-header" class="print-header"><div class="print-brand">EVERYDAY TOOLS <span>SHOPPING LIST</span></div><h1>Shopping list</h1><div class="print-info"><span id="created-date"></span><span id="print-count">0 items</span></div></div>
       <div class="surface-top"><div><h2>Your list</h2><p>Add items and their prices for an easy running total.</p></div><span class="saved-label"><i></i> SAVED ON THIS DEVICE</span></div>
       <form id="item-form" class="tool-form">
         <label class="field"><span>ITEM</span><input type="text" id="item-name" placeholder="e.g. Fresh tomatoes" autocomplete="off" required></label>
@@ -25,8 +26,7 @@
       <div class="list-heading"><span>ITEMS <b id="list-count">0</b></span><span>PRICE</span></div>
       <ul id="item-list" aria-live="polite"></ul>
       <div id="empty-state" class="empty-state"><span class="empty-icon">▤</span><strong>Your list is empty</strong><p>Add the first thing you need to pick up.</p></div>
-      <div class="list-bottom"><div><span class="total-label">ESTIMATED TOTAL</span><strong>৳<span id="total-price">0.00</span></strong></div><div class="list-actions"><button class="clear-button" id="clear-all" type="button">Clear list</button><button class="print-button" id="print-list" type="button">Print list <span>↗</span></button></div></div>
-      <div id="print-header"><h2>Shopping List</h2><p id="created-date"></p></div>
+      <div class="list-bottom"><div><span class="total-label">ESTIMATED TOTAL</span><strong>৳<span id="total-price">0.00</span></strong></div><div class="print-total"><span class="total-label">ESTIMATED TOTAL</span><strong>৳<span id="print-total">0.00</span></strong></div><div class="list-actions"><button class="clear-button" id="clear-all" type="button">Clear list</button><button class="print-button" id="print-list" type="button">Print list <span>↗</span></button></div></div>
     </section>
     <footer class="portal-footer"><span>Need something else?</span><a href="budget.html">Try the budget planner →</a></footer>
   </main>
