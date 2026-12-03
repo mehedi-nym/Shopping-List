@@ -8,12 +8,19 @@ document.addEventListener("DOMContentLoaded", () => {
   const printBtn = document.getElementById("print-list");
   const emptyState = document.getElementById("empty-state");
   const listCount = document.getElementById("list-count");
-  const savedItems = JSON.parse(localStorage.getItem("shoppingList") || "[]");
+  let savedItems = [];
+  try {
+    savedItems = JSON.parse(localStorage.getItem("shoppingList") || "[]");
+  } catch {
+    localStorage.removeItem("shoppingList");
+  }
   let items = Array.isArray(savedItems) ? savedItems.filter(item => item && typeof item.name === "string" && Number.isFinite(Number(item.price))) : [];
   const formatMoney = amount => Number(amount).toLocaleString("en-BD", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
   const dateEl = document.getElementById("today-date");
-  dateEl.textContent = new Intl.DateTimeFormat("en", { weekday: "short", month: "short", day: "numeric" }).format(new Date());
+  if (dateEl) {
+    dateEl.textContent = new Intl.DateTimeFormat("en", { weekday: "short", month: "short", day: "numeric" }).format(new Date());
+  }
 
   function updateList() {
     itemList.replaceChildren();
