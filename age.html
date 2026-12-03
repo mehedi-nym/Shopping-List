@@ -16,14 +16,16 @@
     <header class="portal-header"><a class="wordmark" href="index.html"><span class="mark">e</span> everyday<span class="dot">.</span></a><a class="back-link" href="index.html">← <span>All tools</span></a></header>
     <section class="tool-intro"><a class="back-mobile" href="index.html">← All tools</a><p class="kicker">DATES &amp; TIME</p><h1>Age <em>calculator</em></h1><p class="intro-copy">A little perspective, down to the day.</p></section>
     <section class="tool-surface age-surface">
-      <div class="surface-top"><div><h2>How old are you?</h2><p>Choose your date of birth to see your age today.</p></div><span class="age-mark">◷</span></div>
+      <div class="surface-top"><div><h2>How old are you?</h2><p>Enter your birth date and the date you want to calculate your age on.</p></div><span class="age-mark">◷</span></div>
       <form id="age-form" class="age-form">
-        <label class="field" for="birth-date"><span>DATE OF BIRTH</span><input type="date" id="birth-date" required></label>
+        <label class="field date-field"><span>DATE OF BIRTH</span><span class="date-entry"><input type="text" id="birth-date" inputmode="numeric" placeholder="dd/mm/yyyy" autocomplete="bday" aria-label="Date of birth, day month year" required><button class="calendar-button" type="button" data-calendar-target="birth-date" aria-label="Choose date of birth from calendar" aria-expanded="false">▦</button><span class="calendar-popover" id="birth-date-calendar" hidden><span class="calendar-header"><button type="button" data-month-step="-1" aria-label="Previous month">‹</button><strong data-calendar-title></strong><button type="button" data-month-step="1" aria-label="Next month">›</button></span><span class="calendar-weekdays" aria-hidden="true"><span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span></span><span class="calendar-days" data-calendar-days></span></span></span></label>
+        <button class="date-toggle" id="toggle-calculation-date" type="button" aria-expanded="false" aria-controls="calculation-date-field">＋ Calculate age on a different date</button>
+        <label class="field date-field calculation-field" id="calculation-date-field" hidden><span>CALCULATE AGE ON</span><span class="date-entry"><input type="text" id="calculation-date" inputmode="numeric" placeholder="dd/mm/yyyy" autocomplete="off" aria-label="Date to calculate age on, day month year"><button class="calendar-button" type="button" data-calendar-target="calculation-date" aria-label="Choose calculation date from calendar" aria-expanded="false">▦</button><span class="calendar-popover" id="calculation-date-calendar" hidden><span class="calendar-header"><button type="button" data-month-step="-1" aria-label="Previous month">‹</button><strong data-calendar-title></strong><button type="button" data-month-step="1" aria-label="Next month">›</button></span><span class="calendar-weekdays" aria-hidden="true"><span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span></span><span class="calendar-days" data-calendar-days></span></span></span></label>
         <button class="add-button" type="submit">Calculate age <span>→</span></button>
       </form>
       <p id="age-error" class="age-error" role="alert" hidden></p>
       <section id="age-result" class="age-result" aria-live="polite" hidden>
-        <p class="result-caption">YOUR AGE TODAY</p>
+        <p class="result-caption" id="age-result-label">YOUR AGE</p>
         <div class="age-numbers"><div><strong id="age-years">0</strong><span>years</span></div><i></i><div><strong id="age-months">0</strong><span>months</span></div><i></i><div><strong id="age-days">0</strong><span>days</span></div></div>
         <div class="birthday-note"><span class="birthday-icon">✳</span><p id="birthday-message"></p></div>
       </section>
