@@ -1,11 +1,13 @@
 document.addEventListener("DOMContentLoaded", () => {
   const search = document.getElementById("tool-search");
+  const clearSearch = document.getElementById("clear-search");
   const cards = [...document.querySelectorAll("[data-tool-card]")];
   const status = document.getElementById("search-status");
   const empty = document.getElementById("no-tools");
 
   function filterTools() {
     const query = search.value.trim().toLocaleLowerCase();
+    clearSearch.hidden = search.value.length === 0;
     let visibleCount = 0;
     let availableCount = 0;
     let comingSoonCount = 0;
@@ -18,13 +20,17 @@ document.addEventListener("DOMContentLoaded", () => {
         else availableCount += 1;
       }
     });
-    status.textContent = query
-      ? `${availableCount} available · ${comingSoonCount} coming soon`
-      : "3 available · 1 coming soon";
+    status.textContent = `${availableCount} available · ${comingSoonCount} coming soon`;
     empty.hidden = visibleCount !== 0;
   }
 
   search.addEventListener("input", filterTools);
+  clearSearch.addEventListener("click", () => {
+    search.value = "";
+    filterTools();
+    search.focus();
+  });
+  filterTools();
   document.addEventListener("keydown", event => {
     if (event.key === "/" && !["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName)) {
       event.preventDefault();
