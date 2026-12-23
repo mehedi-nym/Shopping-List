@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f7fb">
+  <title>Card Organizer — Everyday Tools</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="portal.css">
+  <link rel="stylesheet" href="history.css?v=2">
+</head>
+<body>
+  <main class="organizer-page">
+    <header class="portal-header"><a class="wordmark" href="index.html"><span class="mark">e</span> everyday<span class="dot">.</span></a><a class="back-link" href="index.html">← All tools</a></header>
+    <section class="organizer-intro">
+      <div><p class="kicker">YOUR WORKSPACE</p><h1>Card <em>organizer</em></h1><p>Keep your groups and their entries together.</p></div>
+      <span class="storage-badge"><i></i> Saved on this device</span>
+    </section>
+    <div class="organizer-layout">
+      <aside class="groups-panel">
+        <div class="panel-heading"><h2>Groups</h2><button id="new-group" class="icon-button" type="button" aria-label="Add group">＋</button></div>
+        <nav id="group-list" class="group-list" aria-label="Select a group"></nav>
+        <button id="add-group" class="outline-button" type="button">＋ Add group</button>
+      </aside>
+      <section class="cards-panel">
+        <div id="empty-groups" class="empty-panel"><span class="empty-symbol">▤</span><h2>Start with a group</h2><p>Create a group to organize your cards.</p><button id="empty-add-group" class="primary-action" type="button">＋ Add group</button></div>
+        <div id="group-content" hidden>
+          <div class="cards-heading"><div><p class="kicker">SELECTED GROUP</p><h2 id="selected-group-title"></h2><p id="card-count"></p></div><button id="show-card" class="primary-action" type="button">＋ Add card</button></div>
+          <div id="card-list" class="cards-grid"></div>
+          <div id="empty-cards" class="empty-panel" hidden><span class="empty-symbol">▤</span><h3>No cards yet</h3><p>Add a card to start this group.</p></div>
+        </div>
+      </section>
+    </div>
+    <p id="organizer-status" class="organizer-status" role="status"></p>
+    <footer class="portal-footer"><span>Everyday Tools</span><a href="index.html">All tools →</a></footer>
+  </main>
+  <dialog id="name-dialog">
+    <form id="name-form">
+      <p class="kicker">CARD ORGANIZER</p>
+      <h2 id="dialog-title"></h2>
+      <label class="field"><span id="dialog-label">NAME</span><input id="dialog-name" maxlength="120" required autocomplete="off"></label>
+      <div class="dialog-actions"><button id="cancel-dialog" class="outline-button" type="button">Cancel</button><button id="save-name" class="primary-action" type="submit">Save</button></div>
+    </form>
+  </dialog>
+  <script src="history.js?v=2"></script>
+</body>
+</html>

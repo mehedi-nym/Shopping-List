@@ -20,7 +20,9 @@ document.addEventListener("DOMContentLoaded", () => {
         else availableCount += 1;
       }
     });
-    status.textContent = `${availableCount} available · ${comingSoonCount} coming soon`;
+    status.textContent = query
+      ? `${availableCount} available · ${comingSoonCount} coming soon`
+      : `${cards.filter(card => !card.classList.contains("future-card")).length} available · ${cards.filter(card => card.classList.contains("future-card")).length} coming soon`;
     empty.hidden = visibleCount !== 0;
   }
 
