@@ -70,14 +70,55 @@ document.addEventListener("DOMContentLoaded", () => {
       const details = node("div");
       details.append(node("h3", card.name), node("p", card.entries.length + (card.entries.length === 1 ? " entry" : " entries")));
       heading.append(node("span", card.name.charAt(0).toUpperCase(), "card-initial"), details);
+      const removeCard = node("button", "Delete card", "delete-action");
+      removeCard.type = "button";
+      removeCard.addEventListener("click", () => {
+        if (!confirm("Delete " + card.name + " and all its entries?")) return;
+        group.cards = group.cards.filter(item => item.id !== card.id);
+        save();
+        render();
+      });
+      heading.append(removeCard);
       const entries = node("ul");
-      card.entries.forEach(entry => entries.append(node("li", entry)));
-      const add = node("button", "＋ Add entry", "entry-button");
-      add.type = "button";
-      add.addEventListener("click", () => openDialog("Add entry", "ENTRY NAME", "Enter a name", value => {
+      function renderEntries() {
+        entries.replaceChildren();
+        details.lastChild.textContent = card.entries.length + (card.entries.length === 1 ? " entry" : " entries");
+        card.entries.forEach((entry, index) => {
+          const row = node("li");
+          const remove = node("button", "×", "delete-action entry-delete");
+          remove.type = "button";
+          remove.setAttribute("aria-label", "Delete entry " + entry);
+          remove.addEventListener("click", () => {
+            if (!confirm("Delete this entry?")) return;
+            card.entries.splice(index, 1);
+            save();
+            renderEntries();
+          });
+          row.append(node("span", entry), remove);
+          entries.append(row);
+        });
+      }
+      renderEntries();
+      const form = node("form", "", "entry-add");
+      const entryInput = node("input");
+      entryInput.placeholder = "Entry name";
+      entryInput.required = true;
+      entryInput.maxLength = 120;
+      entryInput.setAttribute("aria-label", "Entry name for " + card.name);
+      const add = node("button", "＋ Add", "entry-button");
+      add.type = "submit";
+      form.append(entryInput, add);
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+        const value = entryInput.value.trim();
+        if (!value) return;
         card.entries.push(value);
-      }));
-      article.append(heading, entries, add);
+        entryInput.value = "";
+        save();
+        renderEntries();
+        entryInput.focus();
+      });
+      article.append(heading, entries, form);
       cards.append(article);
     });
   }
