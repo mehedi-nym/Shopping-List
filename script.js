@@ -4,28 +4,48 @@ document.addEventListener("DOMContentLoaded", () => {
   const itemPrice = document.getElementById("item-price");
   const itemList = document.getElementById("item-list");
   const totalPriceEl = document.getElementById("total-price");
-  const clearAllBtn = document.getElementById("clear-all");
-  const printBtn = document.getElementById("print-list");
-  const emptyState = document.getElementById("empty-state");
   const listCount = document.getElementById("list-count");
-  let savedItems = [];
-  try {
-    savedItems = JSON.parse(localStorage.getItem("shoppingList") || "[]");
-  } catch {
-    localStorage.removeItem("shoppingList");
-  }
-  let items = Array.isArray(savedItems) ? savedItems.filter(item => item && typeof item.name === "string" && Number.isFinite(Number(item.price))) : [];
+  const listSelect = document.getElementById("shopping-list-select");
   const formatMoney = amount => Number(amount).toLocaleString("en-BD", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const makeId = () => globalThis.crypto?.randomUUID?.() || String(Date.now()) + Math.random().toString(36).slice(2);
 
-  const dateEl = document.getElementById("today-date");
-  if (dateEl) {
-    dateEl.textContent = new Intl.DateTimeFormat("en", { weekday: "short", month: "short", day: "numeric" }).format(new Date());
+  let store;
+  try {
+    store = JSON.parse(localStorage.getItem("shoppingListsV1") || "null");
+  } catch {
+    store = null;
   }
+  if (!store || !Array.isArray(store.lists)) {
+    let previousItems = [];
+    try {
+      const legacy = JSON.parse(localStorage.getItem("shoppingList") || "[]");
+      if (Array.isArray(legacy)) previousItems = legacy.filter(item => item && typeof item.name === "string" && Number.isFinite(Number(item.price)));
+    } catch {
+      previousItems = [];
+    }
+    store = { activeId: "default", lists: [{ id: "default", name: "My shopping list", items: previousItems }] };
+    localStorage.setItem("shoppingListsV1", JSON.stringify(store));
+  }
+  if (!store.lists.length) {
+    store.lists.push({ id: "default", name: "My shopping list", items: [] });
+    store.activeId = "default";
+  }
+  if (!store.lists.some(list => list.id === store.activeId)) store.activeId = store.lists[0].id;
 
-  function updateList() {
+  const activeList = () => store.lists.find(list => list.id === store.activeId);
+  function persist() {
+    localStorage.setItem("shoppingListsV1", JSON.stringify(store));
+  }
+  function render() {
+    listSelect.replaceChildren();
+    store.lists.forEach(list => listSelect.append(new Option(list.name, list.id)));
+    listSelect.value = store.activeId;
+    const list = activeList();
+    document.getElementById("active-list-name").textContent = list.name;
+    document.getElementById("print-list-name").textContent = list.name;
     itemList.replaceChildren();
     let total = 0;
-    items.forEach((item, index) => {
+    list.items.forEach((item, index) => {
       const li = document.createElement("li");
       const name = document.createElement("span");
       name.className = "item-name-text";
@@ -43,44 +63,54 @@ document.addEventListener("DOMContentLoaded", () => {
       itemList.append(li);
       total += Number(item.price);
     });
-    emptyState.hidden = items.length > 0;
-    itemList.hidden = items.length === 0;
-    listCount.textContent = String(items.length);
+    document.getElementById("empty-state").hidden = list.items.length > 0;
+    itemList.hidden = list.items.length === 0;
+    listCount.textContent = String(list.items.length);
     totalPriceEl.textContent = formatMoney(total);
-    document.getElementById("print-count").textContent = `${items.length} ${items.length === 1 ? "item" : "items"}`;
+    document.getElementById("print-count").textContent = `${list.items.length} ${list.items.length === 1 ? "item" : "items"}`;
     document.getElementById("print-total").textContent = formatMoney(total);
-    localStorage.setItem("shoppingList", JSON.stringify(items));
+    persist();
   }
 
+  listSelect.addEventListener("change", () => {
+    store.activeId = listSelect.value;
+    render();
+  });
+  document.getElementById("new-list").addEventListener("click", () => {
+    const name = prompt("Name this shopping list");
+    if (!name?.trim()) return;
+    const list = { id: makeId(), name: name.trim(), items: [] };
+    store.lists.push(list);
+    store.activeId = list.id;
+    render();
+    itemName.focus();
+  });
   itemForm.addEventListener("submit", event => {
     event.preventDefault();
     const name = itemName.value.trim();
     const price = Number(itemPrice.value);
     if (!name || !Number.isFinite(price) || price < 0) return;
-    items.push({ name, price });
-    updateList();
+    activeList().items.push({ name, price });
+    render();
     itemForm.reset();
     itemName.focus();
   });
-
   itemList.addEventListener("click", event => {
     const button = event.target.closest(".delete-btn");
     if (!button) return;
-    items.splice(Number(button.dataset.index), 1);
-    updateList();
+    activeList().items.splice(Number(button.dataset.index), 1);
+    render();
   });
-
-  clearAllBtn.addEventListener("click", () => {
-    if (items.length && confirm("Clear every item from your shopping list?")) {
-      items = [];
-      updateList();
+  document.getElementById("clear-all").addEventListener("click", () => {
+    const list = activeList();
+    if (list.items.length && confirm(`Clear every item from "${list.name}"?`)) {
+      list.items = [];
+      render();
     }
   });
-
-  printBtn.addEventListener("click", () => {
+  document.getElementById("print-list").addEventListener("click", () => {
     document.getElementById("created-date").textContent = `Created ${new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(new Date())}`;
     window.print();
   });
-
-  updateList();
+  render();
 });

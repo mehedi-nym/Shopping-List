@@ -10,14 +10,16 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="portal.css">
   <link rel="stylesheet" href="tool.css">
+  <link rel="stylesheet" href="shopping.css?v=1">
 </head>
 <body>
   <main class="portal tool-page">
     <header class="portal-header"><a class="wordmark" href="index.html"><span class="mark">e</span> everyday<span class="dot">.</span></a><a class="back-link" href="index.html">← <span>All tools</span></a></header>
     <section class="tool-intro"><a class="back-mobile" href="index.html">← All tools</a><p class="kicker">PLAN &amp; PREPARE</p><h1>Shopping <em>list</em></h1><p class="intro-copy">Everything you need, all in one place.</p></section>
     <section class="tool-surface shopping-surface" id="shopping">
-      <div id="print-header" class="print-header"><div class="print-brand">EVERYDAY TOOLS <span>SHOPPING LIST</span></div><h1>Shopping list</h1><div class="print-info"><span id="created-date"></span><span id="print-count">0 items</span></div></div>
-      <div class="surface-top"><div><h2>Your list</h2><p>Add items and their prices for an easy running total.</p></div><span class="saved-label"><i></i> SAVED ON THIS DEVICE</span></div>
+      <div id="print-header" class="print-header"><div class="print-brand">EVERYDAY TOOLS <span>SHOPPING LIST</span></div><h1 id="print-list-name">Shopping list</h1><div class="print-info"><span id="created-date"></span><span id="print-count">0 items</span></div></div>
+      <div class="surface-top"><div><h2 id="active-list-name">Your list</h2><p>Add items and their prices for an easy running total.</p></div><span class="saved-label"><i></i> SAVED ON THIS DEVICE</span></div>
+      <div class="list-manager"><label class="field" for="shopping-list-select"><span>YOUR LISTS</span><select id="shopping-list-select"></select></label><button class="new-list-button" id="new-list" type="button">＋ New list</button></div>
       <form id="item-form" class="tool-form">
         <label class="field"><span>ITEM</span><input type="text" id="item-name" placeholder="e.g. Fresh tomatoes" autocomplete="off" required></label>
         <label class="field"><span>PRICE (৳)</span><div class="money-field"><b>৳</b><input type="number" id="item-price" placeholder="0" min="0" step="0.01" required></div></label>
@@ -30,6 +32,6 @@
     </section>
     <footer class="portal-footer"><span>Need something else?</span><a href="budget.html">Try the budget planner →</a></footer>
   </main>
-  <script src="script.js"></script>
+  <script src="script.js?v=2"></script>
 </body>
 </html>
