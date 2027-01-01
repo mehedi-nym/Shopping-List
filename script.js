@@ -76,13 +76,56 @@ document.addEventListener("DOMContentLoaded", () => {
     store.activeId = listSelect.value;
     render();
   });
+  const deleteDialog = document.getElementById("delete-list-dialog");
+  const deleteButton = document.getElementById("delete-list");
+  deleteButton.addEventListener("click", () => {
+    document.getElementById("delete-list-title").textContent = "Delete “" + activeList().name + "”?";
+    deleteDialog.showModal();
+    deleteDialog.querySelector(".dialog-cancel").focus();
+  });
+  deleteDialog.querySelectorAll(".dialog-close, .dialog-cancel").forEach(button => {
+    button.addEventListener("click", () => deleteDialog.close());
+  });
+  document.getElementById("delete-list-form").addEventListener("submit", event => {
+    event.preventDefault();
+    store.lists = store.lists.filter(list => list.id !== store.activeId);
+    if (!store.lists.length) store.lists.push({ id: makeId(), name: "My shopping list", items: [] });
+    store.activeId = store.lists[0].id;
+    render();
+    deleteDialog.close();
+    document.getElementById("new-list").focus();
+  });
+  const newListDialog = document.getElementById("new-list-dialog");
+  const newListForm = document.getElementById("new-list-form");
+  const newListName = document.getElementById("new-list-name");
   document.getElementById("new-list").addEventListener("click", () => {
-    const name = prompt("Name this shopping list");
-    if (!name?.trim()) return;
-    const list = { id: makeId(), name: name.trim(), items: [] };
+    newListForm.reset();
+    newListName.setCustomValidity("");
+    newListDialog.showModal();
+    newListName.focus();
+  });
+  newListDialog.querySelectorAll(".dialog-close, .dialog-cancel").forEach(button => {
+    button.addEventListener("click", () => newListDialog.close());
+  });
+  newListDialog.addEventListener("click", event => {
+    if (event.target !== newListDialog) return;
+    const bounds = newListDialog.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) newListDialog.close();
+  });
+  newListName.addEventListener("input", () => newListName.setCustomValidity(""));
+  newListForm.addEventListener("submit", event => {
+    event.preventDefault();
+    const name = newListName.value.trim();
+    if (!name) {
+      newListName.setCustomValidity("Enter a list name.");
+      newListName.reportValidity();
+      return;
+    }
+    const list = { id: makeId(), name, items: [] };
     store.lists.push(list);
     store.activeId = list.id;
     render();
+    newListDialog.close();
     itemName.focus();
   });
   itemForm.addEventListener("submit", event => {

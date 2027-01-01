@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f7f3">
+  <title>Daily Savings Challenge — Everyday Tools</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="portal.css">
+  <link rel="stylesheet" href="savings.css">
+</head>
+<body class="savings-body">
+  <main class="savings-page">
+    <header class="portal-header">
+      <a class="wordmark" href="index.html"><span class="mark">e</span> everyday<span class="dot">.</span></a>
+      <a class="back-link" href="index.html">← All tools</a>
+    </header>
+    <section class="savings-hero">
+      <div class="hero-copy">
+        <p class="savings-kicker">365 DAY SAVINGS PLAN</p>
+        <h1>Daily Savings <span>Challenge</span></h1>
+        <p>Build a savings habit one amount at a time. Save each amount from ৳1 to ৳365 and mark it off when you put the money aside.</p>
+      </div>
+      <div class="hero-coin" aria-hidden="true">৳</div>
+    </section>
+    <section class="savings-summary" aria-label="Savings progress">
+      <div class="summary-stat"><span>Saved so far</span><strong id="saved-total">৳0</strong></div>
+      <div class="summary-stat"><span>Remaining</span><strong id="remaining-total">৳66,795</strong></div>
+      <div class="summary-stat"><span>Target</span><strong>৳66,795</strong></div>
+      <div class="progress-area">
+        <div class="progress-caption"><span id="progress-count">0 of 365 amounts saved</span><strong id="progress-percent">0%</strong></div>
+        <div class="progress-track" role="progressbar" aria-label="Amounts saved" aria-valuemin="0" aria-valuemax="365" aria-valuenow="0" id="progress-track"><span id="progress-fill"></span></div>
+      </div>
+    </section>
+    <section class="challenge-board" aria-labelledby="board-title">
+      <div class="board-heading">
+        <div><p class="savings-kicker">SAVINGS CHART</p><h2 id="board-title">Mark your amounts</h2><p>Tap an amount after saving it. Tap it again to undo.</p></div>
+        <div class="board-filters" aria-label="Filter amounts">
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="pending" aria-pressed="false">Pending</button>
+          <button type="button" data-filter="saved" aria-pressed="false">Saved</button>
+        </div>
+      </div>
+      <div class="board-legend"><span><i class="legend-pending"></i> Pending</span><span><i class="legend-saved"></i> Saved</span></div>
+      <div id="amount-grid" class="amount-grid" aria-label="Savings amounts"></div>
+      <p id="empty-filter" class="empty-filter" hidden>No amounts in this view yet.</p>
+    </section>
+    <aside class="storage-note">
+      <div><strong>Saved on this device</strong><p>Your progress is stored in this browser on this device. Clearing browser data or switching browsers can remove or hide your progress.</p></div>
+      <button type="button" id="reset-progress">Reset progress</button>
+    </aside>
+    <p id="storage-status" class="storage-status" role="status" aria-live="polite"></p>
+    <footer class="portal-footer"><span>Everyday Tools</span><a href="index.html">All tools →</a></footer>
+  </main>
+  <script src="savings.js"></script>
+</body>
+</html>

@@ -10,7 +10,8 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="portal.css">
   <link rel="stylesheet" href="tool.css">
-  <link rel="stylesheet" href="shopping.css?v=1">
+  <link rel="stylesheet" href="shopping.css?v=2">
+  <link rel="stylesheet" href="list-picker.css">
 </head>
 <body>
   <main class="portal tool-page">
@@ -19,7 +20,8 @@
     <section class="tool-surface shopping-surface" id="shopping">
       <div id="print-header" class="print-header"><div class="print-brand">EVERYDAY TOOLS <span>SHOPPING LIST</span></div><h1 id="print-list-name">Shopping list</h1><div class="print-info"><span id="created-date"></span><span id="print-count">0 items</span></div></div>
       <div class="surface-top"><div><h2 id="active-list-name">Your list</h2><p>Keep each trip in its own list. Add items and prices for a running total.</p></div><span class="saved-label"><i></i> SAVED ON THIS DEVICE</span></div>
-      <div class="list-manager"><label class="field" for="shopping-list-select"><span>YOUR LISTS</span><select id="shopping-list-select"></select></label><button class="new-list-button" id="new-list" type="button">＋ New list</button></div>
+      <div class="list-manager"><div class="field"><span>YOUR LISTS</span><select id="shopping-list-select" aria-label="Your shopping lists"></select></div><button class="new-list-button" id="new-list" type="button">＋ New list</button></div>
+      <div class="shopping-management"><button type="button" id="delete-list">Delete list</button></div>
       <form id="item-form" class="tool-form">
         <label class="field"><span>ITEM</span><input type="text" id="item-name" placeholder="e.g. Fresh tomatoes" autocomplete="off" required></label>
         <label class="field"><span>PRICE (৳)</span><div class="money-field"><b>৳</b><input type="number" id="item-price" placeholder="0" min="0" step="0.01" required></div></label>
@@ -32,6 +34,27 @@
     </section>
     <footer class="portal-footer"><span>Need something else?</span><a href="budget.html">Try the budget planner →</a></footer>
   </main>
-  <script src="script.js?v=3"></script>
+  <dialog id="new-list-dialog" class="list-dialog" aria-labelledby="new-list-title" aria-describedby="new-list-description">
+    <form id="new-list-form">
+      <div class="dialog-top"><span class="dialog-icon" aria-hidden="true">▤</span><button type="button" class="dialog-close" aria-label="Close dialog">×</button></div>
+      <p class="dialog-kicker">SHOPPING LISTS</p>
+      <h2 id="new-list-title">Create a new list</h2>
+      <p id="new-list-description">Give your next shopping trip a name. Your other lists will stay saved.</p>
+      <label for="new-list-name">List name</label>
+      <input id="new-list-name" type="text" placeholder="e.g. Weekend groceries" maxlength="80" required autocomplete="off">
+      <div class="dialog-actions"><button type="button" class="dialog-cancel">Cancel</button><button type="submit" class="dialog-create">Create list →</button></div>
+    </form>
+  </dialog>
+  <dialog id="delete-list-dialog" class="list-dialog" aria-labelledby="delete-list-title" aria-describedby="delete-list-description">
+    <form id="delete-list-form">
+      <div class="dialog-top"><span class="dialog-icon" aria-hidden="true">▤</span><button type="button" class="dialog-close" aria-label="Close dialog">×</button></div>
+      <p class="dialog-kicker">SHOPPING LISTS</p>
+      <h2 id="delete-list-title">Delete this list?</h2>
+      <p id="delete-list-description">This removes the selected list and all its items from this browser.</p>
+      <div class="dialog-actions"><button type="button" class="dialog-cancel">Cancel</button><button type="submit" class="dialog-create dialog-delete">Delete list</button></div>
+    </form>
+  </dialog>
+  <script src="list-picker.js"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>
