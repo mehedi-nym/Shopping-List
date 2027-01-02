@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="portal.css">
-  <link rel="stylesheet" href="savings.css">
+  <link rel="stylesheet" href="savings.css?v=4">
 </head>
 <body class="savings-body">
   <main class="savings-page">
@@ -24,6 +24,32 @@
       </div>
       <div class="hero-coin" aria-hidden="true">৳</div>
     </section>
+    <section class="bulk-deposit" aria-labelledby="deposit-title">
+      <div><p class="savings-kicker">BULK DEPOSIT</p><h2 id="deposit-title">Save several amounts at once</h2><p>Enter your deposit and preview a combination of unmarked amounts that adds up to it.</p></div>
+      <div class="deposit-presets" aria-label="Deposit presets">
+        <button type="button" data-deposit="500">৳500</button>
+        <button type="button" data-deposit="1000">৳1,000</button>
+        <button type="button" data-deposit="2000">৳2,000</button>
+      </div>
+      <form id="deposit-form" class="deposit-form">
+        <label>Deposit amount (৳)<input id="deposit-amount" type="number" min="1" max="66795" step="1" placeholder="Enter amount" required></label>
+        <label>Selection preference<select id="deposit-preference"><option value="65">65% large / 35% small</option><option value="80">More large amounts</option><option value="50">Balanced amounts</option><option value="20">More small amounts</option></select></label>
+        <button type="submit">Preview selection →</button>
+      </form>
+      <p class="deposit-help">Large amounts are ৳101–৳365 and small amounts are ৳1–৳100. The mix is approximate.</p>
+      <div id="deposit-preview" class="deposit-preview" hidden>
+        <div class="deposit-preview-header">
+          <strong id="deposit-preview-title"></strong>
+          <button type="button" id="reload-deposit" aria-label="Generate another combination" title="Generate another combination">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5"/><path d="M4 17v-5h5"/><path d="M5.6 9a7.5 7.5 0 0 1 12.5-2L20 12M4 12l1.9 5a7.5 7.5 0 0 0 12.5-2"/></svg>
+          </button>
+        </div>
+        <p id="deposit-preview-detail"></p>
+        <div id="deposit-chips" class="deposit-chips"></div>
+        <div class="deposit-actions"><button type="button" id="cancel-deposit">Cancel</button><button type="button" id="apply-deposit">Mark as saved</button></div>
+      </div>
+      <p id="deposit-status" role="status" aria-live="polite"></p>
+    </section>
     <section class="savings-summary" aria-label="Savings progress">
       <div class="summary-stat"><span>Saved so far</span><strong id="saved-total">৳0</strong></div>
       <div class="summary-stat"><span>Remaining</span><strong id="remaining-total">৳66,795</strong></div>
@@ -32,6 +58,7 @@
         <div class="progress-caption"><span id="progress-count">0 of 365 amounts saved</span><strong id="progress-percent">0%</strong></div>
         <div class="progress-track" role="progressbar" aria-label="Amounts saved" aria-valuemin="0" aria-valuemax="365" aria-valuenow="0" id="progress-track"><span id="progress-fill"></span></div>
       </div>
+      <div class="start-date">Challenge started <strong id="start-date">Not started yet</strong></div>
     </section>
     <section class="challenge-board" aria-labelledby="board-title">
       <div class="board-heading">
@@ -53,6 +80,15 @@
     <p id="storage-status" class="storage-status" role="status" aria-live="polite"></p>
     <footer class="portal-footer"><span>Everyday Tools</span><a href="index.html">All tools →</a></footer>
   </main>
-  <script src="savings.js"></script>
+  <dialog id="reset-dialog" class="reset-dialog" aria-labelledby="reset-title" aria-describedby="reset-description">
+    <p class="savings-kicker" id="reset-step">RESET PROGRESS · 1 OF 2</p>
+    <h2 id="reset-title">Reset your challenge?</h2>
+    <p id="reset-description">This will remove all your saved marks and the start date.</p>
+    <div class="reset-actions">
+      <button type="button" id="cancel-reset">Cancel</button>
+      <button type="button" id="confirm-reset">Continue</button>
+    </div>
+  </dialog>
+  <script src="savings.js?v=4"></script>
 </body>
 </html>
